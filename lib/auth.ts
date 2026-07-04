@@ -16,7 +16,7 @@ export const auth = betterAuth({
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
     sendVerificationEmail: async ({ user, url, token }) => {
-      console.log("verification email:");
+      console.log("verification email:", {user, url, token});
     },
   },
   socialProviders: {

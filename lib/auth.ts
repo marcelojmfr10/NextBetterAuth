@@ -1,8 +1,9 @@
 import { betterAuth } from "better-auth";
+import { twoFactor } from "better-auth/plugins";
 import { Pool } from "pg";
 
 export const auth = betterAuth({
-  plugins: [],
+  plugins: [twoFactor()],
   database: new Pool({
     connectionString: process.env.DATABASE_URL,
     ssl: true,
@@ -16,7 +17,7 @@ export const auth = betterAuth({
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
     sendVerificationEmail: async ({ user, url, token }) => {
-      console.log("verification email:", {user, url, token});
+      console.log("verification email:", { user, url, token });
     },
   },
   socialProviders: {
